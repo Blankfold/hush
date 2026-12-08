@@ -33,6 +33,7 @@ targets:
       base:
         PRODUCT_NAME: PortlyCore
         SKIP_INSTALL: YES
+        SWIFT_INSTALL_OBJC_HEADER: NO
 
   Portly:
     type: application
