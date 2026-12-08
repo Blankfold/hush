@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Xcode project is generated from project.yml by XcodeGen (see README)
+*.xcodeproj/
+*.xcworkspace/
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcresult
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Archives / exports
+*.xcarchive
+export/

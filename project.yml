@@ -1,0 +1,95 @@
+name: Portly
+options:
+  bundleIdPrefix: com.blankfold
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Universal binary (Apple silicon + Intel) for Release; Debug builds the active arch only.
+    ARCHS: "$(ARCHS_STANDARD)"
+    # "Sign to Run Locally" (ad-hoc). Developer ID comes later, see README.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+targets:
+  # Pure logic: models, lsof parsing, scanning, signalling. No UI.
+  PortlyCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: PortlyCore
+    settings:
+      base:
+        PRODUCT_NAME: PortlyCore
+        SKIP_INSTALL: YES
+
+  Portly:
+    type: application
+    platform: macOS
+    sources:
+      - path: Portly
+    dependencies:
+      - target: PortlyCore
+        link: true
+    info:
+      path: Portly/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Portly
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSHumanReadableCopyright: "© 2026 Blankfold"
+    entitlements:
+      path: Portly/Resources/Portly.entitlements
+      properties:
+        # Sandbox is OFF on purpose: Portly must run /usr/sbin/lsof against and
+        # send signals to other processes of the user, which the sandbox forbids.
+        com.apple.security.app-sandbox: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.blankfold.portly
+        PRODUCT_NAME: Portly
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        COMBINE_HIDPI_IMAGES: YES
+
+  PortlyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: PortlyTests
+    dependencies:
+      - target: PortlyCore
+        link: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.blankfold.portly.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Portly:
+    build:
+      targets:
+        Portly: all
+        PortlyTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PortlyTests
+    archive:
+      config: Release
