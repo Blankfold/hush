@@ -1,20 +1,24 @@
 import SwiftUI
 
-/// The status item: an icon, plus the number of listening ports if enabled.
+/// The status item: a template ring-and-dot icon, plus the number of listening ports if enabled.
+/// The dot is filled while at least one port is listening and hollow when nothing is.
 struct MenuBarLabel: View {
     let model: PortsViewModel
 
     var body: some View {
         let count = model.menuBarCount
-        if model.settings.showCountInMenuBar && model.hasLoaded && count > 0 {
+        let listening = model.hasLoaded && count > 0
+        let icon = Image(listening ? "MenuBarFilled" : "MenuBarHollow")
+            .renderingMode(.template)
+        if model.settings.showCountInMenuBar && listening {
             HStack(spacing: 3) {
-                Image(systemName: "point.3.filled.connected.trianglepath.dotted")
+                icon
                 Text(verbatim: String(count)).monospacedDigit()
             }
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel("Hush, \(count) listening ports")
         } else {
-            Image(systemName: "point.3.filled.connected.trianglepath.dotted")
-                .accessibilityLabel("Hush")
+            icon.accessibilityLabel(listening ? "Hush, listening ports" : "Hush, no listening ports")
         }
     }
 }

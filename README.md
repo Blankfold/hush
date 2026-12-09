@@ -70,3 +70,7 @@ Hush will be distributed directly, signed with a **Developer ID Application** ce
 5. Staple: `xcrun stapler staple Hush.app`, then ship it as a zip or DMG (notarize and staple the DMG too).
 
 Hardened Runtime is already enabled, which notarization requires.
+
+## Icons
+
+`Design/AppIcon.svg` is the source of truth for the app icon; `Design/MenuBarFilled.svg` and `Design/MenuBarHollow.svg` are the template menu bar images. `Scripts/make-icons.sh` renders them into `Hush/Resources/Assets.xcassets` (dev-time only, needs `brew install librsvg`). Change the accent by editing the one `.accent` hex at the top of `AppIcon.svg`, or try one out with `Scripts/make-icons.sh --accent "#A78BFA"` (this overwrites the catalog; rerun without the flag to restore). `Design/icon-accent-options.png` compares the candidates.
