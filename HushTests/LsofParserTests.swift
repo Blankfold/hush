@@ -1,5 +1,5 @@
 import Testing
-@testable import PortlyCore
+@testable import HushCore
 
 @Suite("LsofParser – listening sockets")
 struct LsofParserListeningTests {
@@ -108,7 +108,7 @@ struct LsofParserListeningTests {
 @Suite("LsofParser – working directory")
 struct LsofParserCwdTests {
     @Test func cwd() {
-        #expect(LsofParser.parseWorkingDirectory(LsofFixtures.cwd) == "/Users/tim/Developer/blankfold/portly")
+        #expect(LsofParser.parseWorkingDirectory(LsofFixtures.cwd) == "/Users/tim/Developer/blankfold/hush")
     }
 
     @Test func cwdWithSpaces() {

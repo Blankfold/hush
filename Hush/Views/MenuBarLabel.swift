@@ -11,10 +11,10 @@ struct MenuBarLabel: View {
                 Image(systemName: "point.3.filled.connected.trianglepath.dotted")
                 Text(verbatim: String(count)).monospacedDigit()
             }
-            .accessibilityLabel("Portly, \(count) listening ports")
+            .accessibilityLabel("Hush, \(count) listening ports")
         } else {
             Image(systemName: "point.3.filled.connected.trianglepath.dotted")
-                .accessibilityLabel("Portly")
+                .accessibilityLabel("Hush")
         }
     }
 }

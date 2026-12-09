@@ -1,5 +1,5 @@
 import SwiftUI
-import PortlyCore
+import HushCore
 
 struct PortRowView: View {
     let row: PortRow
@@ -92,7 +92,7 @@ struct PortRowView: View {
             Image(systemName: "lock.fill")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
-                .help("Owned by \(row.port.userLabel). Portly only stops your own processes.")
+                .help("Owned by \(row.port.userLabel). Hush only stops your own processes.")
         } else if stopState == .stopping {
             ProgressView().controlSize(.small)
         } else {

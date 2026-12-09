@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PortlyApp: App {
+struct HushApp: App {
     @State private var model = PortsViewModel()
 
     var body: some Scene {

@@ -1,6 +1,6 @@
 import AppKit
 import Observation
-import PortlyCore
+import HushCore
 
 /// One row in the menu: a listening port plus everything the UI needs to render it.
 struct PortRow: Identifiable, Equatable {

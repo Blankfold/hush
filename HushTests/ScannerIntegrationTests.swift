@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import PortlyCore
+@testable import HushCore
 
 /// End-to-end: real lsof, real process, real signals. Spawns its own `nc -l`
 /// listener in a temp folder so it never touches anything else on the machine.
@@ -11,7 +11,7 @@ struct ScannerIntegrationTests {
     func scanAndStop() async throws {
         let port = UInt16.random(in: 41000...48999)
         let folder = FileManager.default.temporaryDirectory
-            .appendingPathComponent("portly-it-\(UUID().uuidString.prefix(8))", isDirectory: true)
+            .appendingPathComponent("hush-it-\(UUID().uuidString.prefix(8))", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
 

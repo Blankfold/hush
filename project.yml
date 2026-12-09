@@ -1,6 +1,6 @@
-name: Portly
+name: Hush
 options:
-  bundleIdPrefix: com.blankfold
+  bundleIdPrefix: app.blankfold
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -24,73 +24,73 @@ settings:
 
 targets:
   # Pure logic: models, lsof parsing, scanning, signalling. No UI.
-  PortlyCore:
+  HushCore:
     type: library.static
     platform: macOS
     sources:
-      - path: PortlyCore
+      - path: HushCore
     settings:
       base:
-        PRODUCT_NAME: PortlyCore
+        PRODUCT_NAME: HushCore
         SKIP_INSTALL: YES
         SWIFT_INSTALL_OBJC_HEADER: NO
 
-  Portly:
+  Hush:
     type: application
     platform: macOS
     sources:
-      - path: Portly
+      - path: Hush
     dependencies:
-      - target: PortlyCore
+      - target: HushCore
         link: true
     info:
-      path: Portly/Resources/Info.plist
+      path: Hush/Resources/Info.plist
       properties:
-        CFBundleDisplayName: Portly
+        CFBundleDisplayName: Hush
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSUIElement: true
         LSApplicationCategoryType: public.app-category.developer-tools
         NSHumanReadableCopyright: "© 2026 Blankfold"
     entitlements:
-      path: Portly/Resources/Portly.entitlements
+      path: Hush/Resources/Hush.entitlements
       properties:
-        # Sandbox is OFF on purpose: Portly must run /usr/sbin/lsof against and
+        # Sandbox is OFF on purpose: Hush must run /usr/sbin/lsof against and
         # send signals to other processes of the user, which the sandbox forbids.
         com.apple.security.app-sandbox: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.blankfold.portly
-        PRODUCT_NAME: Portly
+        PRODUCT_BUNDLE_IDENTIFIER: app.blankfold.hush
+        PRODUCT_NAME: Hush
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: NO
         GENERATE_INFOPLIST_FILE: NO
         COMBINE_HIDPI_IMAGES: YES
 
-  PortlyTests:
+  HushTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - path: PortlyTests
+      - path: HushTests
     dependencies:
-      - target: PortlyCore
+      - target: HushCore
         link: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.blankfold.portly.tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.blankfold.hush.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  Portly:
+  Hush:
     build:
       targets:
-        Portly: all
-        PortlyTests: [test]
+        Hush: all
+        HushTests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - PortlyTests
+        - HushTests
     archive:
       config: Release

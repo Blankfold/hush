@@ -19,7 +19,7 @@ public struct CommandResult: Sendable {
 
 /// Runs an executable off the main thread with a hard timeout.
 public enum CommandRunner {
-    private static let queue = DispatchQueue(label: "com.blankfold.portly.command", qos: .utility, attributes: .concurrent)
+    private static let queue = DispatchQueue(label: "app.blankfold.hush.command", qos: .utility, attributes: .concurrent)
 
     public static func run(_ executable: String, _ arguments: [String], timeout: TimeInterval = 5) async throws -> CommandResult {
         try await withCheckedThrowingContinuation { continuation in

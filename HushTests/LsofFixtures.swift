@@ -128,7 +128,7 @@ enum LsofFixtures {
     static let cwd = """
     p62965
     fcwd
-    n/Users/tim/Developer/blankfold/portly
+    n/Users/tim/Developer/blankfold/hush
 
     """
 

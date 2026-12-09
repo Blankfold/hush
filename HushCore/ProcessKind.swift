@@ -1,6 +1,6 @@
 import Foundation
 
-/// How careful Portly should be before stopping a process.
+/// How careful Hush should be before stopping a process.
 public enum ProcessKind: Sendable, Equatable {
     /// A typical dev server or runtime: stop without asking.
     case devServer

@@ -31,20 +31,20 @@ struct SettingsView: View {
                     }
                 }
                 .disabled(!settings.showCountInMenuBar)
-                .help("How often Portly checks ports while the menu is closed. Only used for the menu bar count.")
+                .help("How often Hush checks ports while the menu is closed. Only used for the menu bar count.")
 
                 Toggle("Hide other users' and system processes", isOn: $settings.hideOtherUsers)
             }
 
             Section("About") {
                 HStack(spacing: 12) {
-                    Image(systemName: "point.3.filled.connected.trianglepath.dotted")
-                        .font(.system(size: 28, weight: .light))
-                        .foregroundStyle(.tint)
+                    Image(nsImage: NSApp.applicationIconImage)
+                        .resizable()
                         .frame(width: 44, height: 44)
-                        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Portly").font(.headline)
+                        Text("Hush").font(.headline)
+                        Text("Quiet the noisy ports.")
+                            .font(.caption)
                         Text("Version \(Self.version)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -84,7 +84,7 @@ struct SettingsView: View {
     private func refreshLoginItemState() {
         let status = SMAppService.mainApp.status
         if status == .requiresApproval {
-            loginItemNote = "Approve Portly in System Settings › Login Items."
+            loginItemNote = "Approve Hush in System Settings › Login Items."
         } else if status == .enabled || !launchAtLogin {
             loginItemNote = nil
         }

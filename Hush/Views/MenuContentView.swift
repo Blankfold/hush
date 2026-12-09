@@ -1,5 +1,5 @@
 import SwiftUI
-import PortlyCore
+import HushCore
 
 /// The popover-style window shown from the menu bar.
 struct MenuContentView: View {
@@ -38,7 +38,7 @@ struct MenuContentView: View {
         HStack(spacing: 8) {
             Image(systemName: "point.3.filled.connected.trianglepath.dotted")
                 .foregroundStyle(.tint)
-            Text("Portly")
+            Text("Hush")
                 .font(.headline)
             Spacer()
             if model.isRefreshing && !model.hasLoaded {
@@ -160,7 +160,7 @@ struct MenuContentView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Button("Quit Portly") { NSApp.terminate(nil) }
+            Button("Quit Hush") { NSApp.terminate(nil) }
                 .buttonStyle(.borderless)
                 .keyboardShortcut("q", modifiers: .command)
         }
