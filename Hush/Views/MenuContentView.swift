@@ -124,7 +124,7 @@ struct MenuContentView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .onChange(of: model.selection) { _, id in
                     guard let id else { return }
-                    withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(id) }
+                    proxy.scrollTo(id)
                 }
             }
         }
