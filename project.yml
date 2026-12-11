@@ -11,8 +11,8 @@ settings:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     MACOSX_DEPLOYMENT_TARGET: "14.0"
-    MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "0.1.1"
+    CURRENT_PROJECT_VERSION: "2"
     # Universal binary (Apple silicon + Intel) for Release; Debug builds the active arch only.
     ARCHS: "$(ARCHS_STANDARD)"
     # "Sign to Run Locally" (ad-hoc). Developer ID comes later, see README.

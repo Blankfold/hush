@@ -234,7 +234,7 @@ final class PortsViewModel {
         guard row.isOwnProcess else { return }
         Task {
             stopStates[row.id] = .stopping
-            apply(await controller.forceKill(pid: row.port.pid), to: row)
+            apply(await controller.forceKill(port: row.port, scanner: scanner), to: row)
             await refresh()
         }
     }
@@ -242,12 +242,15 @@ final class PortsViewModel {
     private func stop(_ row: PortRow) async {
         guard row.isOwnProcess else { return }
         stopStates[row.id] = .stopping
-        apply(await controller.terminate(pid: row.port.pid), to: row)
+        apply(await controller.terminate(port: row.port, scanner: scanner), to: row)
         await refresh()
     }
 
     private func apply(_ outcome: StopOutcome, to row: PortRow) {
         switch outcome {
+        case .staleSelection:
+            stopStates[row.id] = nil
+            workingDirectories[row.port.pid] = nil
         case .stopped:
             stopStates[row.id] = nil
             workingDirectories[row.port.pid] = nil

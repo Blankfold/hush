@@ -38,7 +38,7 @@ struct ScannerIntegrationTests {
         let cwd = await scanner.workingDirectory(of: found.pid)
         #expect(cwd.map { ($0 as NSString).lastPathComponent } == folder.lastPathComponent)
 
-        let outcome = await ProcessController().terminate(pid: found.pid)
+        let outcome = await ProcessController().terminate(port: found, scanner: scanner)
         listener.waitUntilExit()  // we are its parent: reap it so it doesn't linger as a zombie
         #expect(outcome == .stopped || !listener.isRunning)
 
