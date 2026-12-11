@@ -36,7 +36,8 @@ struct MenuContentView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Image(systemName: "point.3.filled.connected.trianglepath.dotted")
+            Image(model.hasLoaded && model.menuBarCount > 0 ? "MenuBarFilled" : "MenuBarHollow")
+                .renderingMode(.template)
                 .foregroundStyle(.tint)
             Text("Hush")
                 .font(.headline)
