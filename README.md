@@ -13,9 +13,9 @@ A tiny macOS menu bar app that shows which processes are listening on TCP ports,
 
 Requires macOS 14 Sonoma or later. Universal (Apple silicon + Intel).
 
-## Download and install (early access)
+## Download and install
 
-> **Hush is not notarized by Apple.** The early-access build has only an ad-hoc signature (no Apple Developer ID), so Apple has not checked it for malware and macOS cannot confirm who built it. macOS will block it the first time you open it. If you are not comfortable allowing that, [build it from source](#build-from-source) instead.
+> **Hush is not notarized by Apple.** The release build has only an ad-hoc signature (no Apple Developer ID), so Apple has not checked it for malware and macOS cannot confirm who built it. macOS will block it the first time you open it. If you are not comfortable allowing that, [build it from source](#build-from-source) instead.
 
 ### 1. Download
 
@@ -104,7 +104,7 @@ With the menu open: type to filter, ↑/↓ to select, ↩ to open in browser, �
 
 Hush needs to inspect other processes (via `/usr/sbin/lsof`) and send them signals. The App Sandbox forbids both, so the sandbox is disabled and the app will ship outside the Mac App Store. Hardened Runtime is on, and the app has no network entitlements.
 
-## Making an early-access build
+## Making a release build
 
 ```bash
 Scripts/release.sh

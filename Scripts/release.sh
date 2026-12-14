@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds an early-access DMG: clean universal Release build, ad-hoc signature
+# Builds a release DMG: clean universal Release build, ad-hoc signature
 # (no Apple Developer account, so NOT notarized), styled window with an
 # Applications shortcut, SHA-256. Packaging drives Finder, so run it logged in.
 # Usage: Scripts/release.sh
