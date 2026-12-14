@@ -161,6 +161,12 @@ struct MenuContentView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            Button("Check for Updates…") { AppInfo.openReleasesPage() }
+                .buttonStyle(.borderless)
+                .help("You have Hush \(AppInfo.shortVersion). Opens the latest release on GitHub in your browser.")
+            Text("v\(AppInfo.shortVersion)")
+                .foregroundStyle(.tertiary)
+                .help("Installed version")
             Button("Quit Hush") { NSApp.terminate(nil) }
                 .buttonStyle(.borderless)
                 .keyboardShortcut("q", modifiers: .command)

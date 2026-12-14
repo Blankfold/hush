@@ -9,7 +9,7 @@ Hush is a macOS menu bar app (Blankfold label) that lists processes listening on
 - Menu bar only: `LSUIElement = YES`, `MenuBarExtra` with `.window` style.
 
 ## Hard rules
-- **No network requests, ever.** No URLSession, no analytics, no crash reporters, no update checks, no network entitlements. Opening `http://localhost:<port>` in the user's browser via `NSWorkspace` is the only URL handling allowed.
+- **No network requests, ever.** No URLSession, no analytics, no crash reporters, no update checks, no network entitlements. The only URL handling allowed is opening, via `NSWorkspace` in the user's browser, `http://localhost:<port>` and the releases page `https://github.com/blankfold/hush/releases/latest` ("Check for Updates…"; the app itself never fetches it).
 - **No third-party dependencies** (SPM, CocoaPods, vendored code) without asking first.
 - **App Sandbox stays disabled.** Hush runs `/usr/sbin/lsof` against other processes and sends them signals; the sandbox forbids both. Distribution is Developer ID + notarization outside the Mac App Store. Hardened Runtime stays enabled.
 - Only processes owned by the current user may be signalled. Never add privilege escalation.

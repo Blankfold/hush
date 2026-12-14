@@ -50,7 +50,7 @@ These steps follow Apple's [Open a Mac app from an unknown developer](https://su
 
 ### Updating
 
-There is no update check (Hush never uses the network). To update, quit Hush, download the new DMG, replace the app in Applications and allow it again as above. If you use **Launch at login**, check afterwards that it is still on.
+There is no automatic update check (Hush never uses the network). **Check for Updates…** in the menu (or in Settings › About) only opens the [latest release](https://github.com/blankfold/hush/releases/latest) in your browser; compare it with the version shown next to it. To get notified about new releases, click **Watch › Custom › Releases** on the [GitHub repository](https://github.com/Blankfold/hush). To update, quit Hush, download the new DMG, replace the app in Applications and allow it again as above. If you use **Launch at login**, check afterwards that it is still on.
 
 ## Build from source
 

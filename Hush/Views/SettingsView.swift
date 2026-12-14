@@ -45,7 +45,7 @@ struct SettingsView: View {
                         Text("Hush").font(.headline)
                         Text("Quiet the noisy ports.")
                             .font(.caption)
-                        Text("Version \(Self.version)")
+                        Text("Version \(AppInfo.version)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .textSelection(.enabled)
@@ -56,9 +56,15 @@ struct SettingsView: View {
                         .kerning(1.5)
                         .foregroundStyle(.secondary)
                 }
-                Text("No network access. No analytics. Everything stays on your Mac.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                HStack {
+                    Text("No network access. No analytics. Everything stays on your Mac.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Check for Updates…") { AppInfo.openReleasesPage() }
+                        .controlSize(.small)
+                        .help("Opens the latest release on GitHub in your browser. Hush itself never goes online.")
+                }
             }
         }
         .formStyle(.grouped)
@@ -90,13 +96,6 @@ struct SettingsView: View {
         }
         let enabled = status == .enabled || status == .requiresApproval
         if launchAtLogin != enabled { launchAtLogin = enabled }
-    }
-
-    static var version: String {
-        let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
-        let build = info?["CFBundleVersion"] as? String ?? "?"
-        return "\(short) (\(build))"
     }
 
     static func label(forSeconds seconds: Int) -> String {
