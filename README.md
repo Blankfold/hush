@@ -110,7 +110,7 @@ Hush needs to inspect other processes (via `/usr/sbin/lsof`) and send them signa
 Scripts/release.sh
 ```
 
-This does a clean universal Release build, signs it ad-hoc with Hardened Runtime, and writes `build/release/Hush-<version>.dmg` (with an Applications shortcut) plus its `.sha256`. The version comes from `MARKETING_VERSION` in `project.yml`. The result is **not notarized**.
+This does a clean universal Release build, signs it ad-hoc with Hardened Runtime, and writes `build/release/Hush-<version>.dmg` (styled window with an Applications shortcut, laid out by Finder via AppleScript, so run it in a logged-in session) plus its `.sha256`. The window background is `Design/DMGBackground.svg`; after changing it, run `Scripts/make-icons.sh` to re-render `Design/DMGBackground.tiff`. The version comes from `MARKETING_VERSION` in `project.yml`. The result is **not notarized**.
 
 ## Distribution (later)
 

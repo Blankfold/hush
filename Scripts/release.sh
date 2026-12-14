@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds an early-access DMG: clean universal Release build, ad-hoc signature
-# (no Apple Developer account, so NOT notarized), Applications shortcut, SHA-256.
+# (no Apple Developer account, so NOT notarized), styled window with an
+# Applications shortcut, SHA-256. Packaging drives Finder, so run it logged in.
 # Usage: Scripts/release.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -49,7 +50,43 @@ done
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
 DMG=Hush-$VERSION.dmg
 ln -s /Applications "$STAGE/Applications"
-hdiutil create -quiet -volname Hush -srcfolder "$STAGE" -fs HFS+ -format UDZO "$OUT/$DMG"
+mkdir "$STAGE/.background"
+cp Design/DMGBackground.tiff "$STAGE/.background/background.tiff"
+
+# Lay out the window in a writable image, then compress it. Icon positions and
+# window size must match Design/DMGBackground.svg.
+VOL=Hush
+[ -d "/Volumes/$VOL" ] && { echo "/Volumes/$VOL is already mounted; eject it first." >&2; exit 1; }
+RW=$OUT/rw.dmg
+hdiutil create -quiet -volname "$VOL" -srcfolder "$STAGE" -fs HFS+ -format UDRW "$RW"
+hdiutil attach -quiet -noautoopen "$RW"
+osascript <<APPLESCRIPT
+tell application "Finder"
+  tell disk "$VOL"
+    open
+    set current view of container window to icon view
+    set toolbar visible of container window to false
+    set statusbar visible of container window to false
+    set pathbar visible of container window to false
+    -- 640x420 content plus the 28 pt title bar.
+    set bounds of container window to {200, 120, 840, 568}
+    set opts to icon view options of container window
+    set arrangement of opts to not arranged
+    set icon size of opts to 128
+    set text size of opts to 13
+    set background picture of opts to file ".background:background.tiff"
+    set position of item "Hush.app" of container window to {180, 214}
+    set position of item "Applications" of container window to {460, 214}
+    update without registering applications
+    delay 1
+    close
+  end tell
+end tell
+APPLESCRIPT
+sync
+hdiutil detach -quiet "/Volumes/$VOL"
+hdiutil convert -quiet "$RW" -format UDZO -imagekey zlib-level=9 -o "$OUT/$DMG"
+rm -f "$RW"
 hdiutil verify -quiet "$OUT/$DMG"
 
 # Checksum file uses the bare file name, so `shasum -c` works next to the download.

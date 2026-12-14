@@ -1,6 +1,6 @@
 #!/bin/bash
 # Dev-time tool: renders Design/AppIcon.svg into the asset catalog's AppIcon.appiconset
-# and the menu bar template images. Requires rsvg-convert (brew install librsvg).
+# the menu bar template images and the DMG background. Requires rsvg-convert (brew install librsvg).
 # Usage: Scripts/make-icons.sh [--accent "#RRGGBB"]
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -47,3 +47,12 @@ for state in MenuBarFilled MenuBarHollow; do
 J
 done
 echo "Menu bar images written"
+
+# DMG window background (640x420 pt), 1x+2x in one TIFF so Finder picks the
+# right one. Scripts/release.sh uses the committed TIFF, so it needs no librsvg.
+TMP_BG=$(mktemp -d)
+rsvg-convert -w 640 -h 420 Design/DMGBackground.svg -o "$TMP_BG/bg.png"
+rsvg-convert -w 1280 -h 840 Design/DMGBackground.svg -o "$TMP_BG/bg@2x.png"
+tiffutil -cathidpicheck "$TMP_BG/bg.png" "$TMP_BG/bg@2x.png" -out Design/DMGBackground.tiff 2>/dev/null
+rm -rf "$TMP_BG"
+echo "DMG background written to Design/DMGBackground.tiff"

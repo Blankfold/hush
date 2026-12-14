@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <title>Hush DMG window background</title>
+  <!--
+    Finder window content is 640x420 pt. Scripts/release.sh places the icons
+    (128 pt) centred on APP_X,ICON_Y and APPS_X,ICON_Y; keep these in step:
+      Hush.app      -> 180, 214
+      Applications  -> 460, 214
+    Finder draws the icon labels itself, black in light mode and white in dark
+    mode, so each label sits on a mid-tone plate that reads with either.
+  -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141417"/>
+      <stop offset="1" stop-color="#0A0A0C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="180" cy="214" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4FD1B5" stop-opacity="0.16"/>
+      <stop offset="0.45" stop-color="#4FD1B5" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#4FD1B5" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Ripples fade outward: sound going quiet. -->
+    <radialGradient id="rippleFade" cx="180" cy="214" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0.25" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <rect width="640" height="420" fill="url(#glow)"/>
+
+  <g fill="none" stroke="url(#rippleFade)" stroke-width="1">
+    <circle cx="180" cy="214" r="104"/>
+    <circle cx="180" cy="214" r="136"/>
+    <circle cx="180" cy="214" r="172"/>
+    <circle cx="180" cy="214" r="212"/>
+    <circle cx="180" cy="214" r="256"/>
+  </g>
+
+  <!-- Header -->
+  <text x="320" y="62" text-anchor="middle" font-family="Menlo, monospace" font-size="10.5" font-weight="500" letter-spacing="2.4" fill="#4FD1B5">HUSH · FOR MAC</text>
+  <text x="320" y="96" text-anchor="middle" font-family="System Font, Helvetica Neue, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.4" fill="#F2F2F0">Drag Hush to Applications</text>
+
+  <!-- Connector: dots gather toward the folder, the last one lands in the accent. -->
+  <g fill="#F2F2F0">
+    <circle cx="272" cy="214" r="2" fill-opacity="0.12"/>
+    <circle cx="288" cy="214" r="2" fill-opacity="0.2"/>
+    <circle cx="304" cy="214" r="2.2" fill-opacity="0.3"/>
+    <circle cx="320" cy="214" r="2.4" fill-opacity="0.42"/>
+    <circle cx="336" cy="214" r="2.6" fill-opacity="0.56"/>
+    <circle cx="352" cy="214" r="2.8" fill-opacity="0.72"/>
+  </g>
+  <circle cx="370" cy="214" r="9" fill="none" stroke="#F2F2F0" stroke-opacity="0.85" stroke-width="2"/>
+  <circle cx="370" cy="214" r="4" fill="#4FD1B5"/>
+
+  <!-- Label plates (Finder draws the text on top). -->
+  <g fill="#5B5B61" stroke="#FFFFFF" stroke-opacity="0.08">
+    <rect x="148.5" y="287.5" width="63" height="21" rx="10.5"/>
+    <rect x="410.5" y="287.5" width="99" height="21" rx="10.5"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="320" y="384" text-anchor="middle" font-family="System Font, Helvetica Neue, sans-serif" font-size="11" fill="#F2F2F0" fill-opacity="0.42">Not notarized: on first launch, allow it in System Settings › Privacy &amp; Security.</text>
+
+  <rect width="640" height="420" filter="url(#grain)"/>
+</svg>
