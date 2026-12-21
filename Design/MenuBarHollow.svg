@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
   <title>Hush menu bar icon, idle (template: black on transparent)</title>
-  <circle cx="9" cy="9" r="6.25" fill="none" stroke="#000" stroke-width="1.5"/>
-  <circle cx="9" cy="9" r="2.4" fill="none" stroke="#000" stroke-width="1.2"/>
+  <!-- Same shape as MenuBarFilled, as 1.2 pt outlines: strokes of twice that width, clipped to the inside -->
+  <defs>
+    <clipPath id="a"><path d="M111 159Q111 156 113.8 157L297.2 220Q300 221 299.5 224L278.5 353Q278 356 275.2 355L113.8 300Q111 299 111 296Z"/></clipPath>
+    <clipPath id="b"><path d="M311.5 228Q312 225 314.9 225.8L398.1 249.2Q401 250 401 253L401 353Q401 356 398 356L293 356Q290 356 290.5 353Z"/></clipPath>
+  </defs>
+  <g transform="translate(-5.1241 -5.1241) scale(0.055172)" fill="none" stroke="#000" stroke-width="43.50">
+    <path d="M111 159Q111 156 113.8 157L297.2 220Q300 221 299.5 224L278.5 353Q278 356 275.2 355L113.8 300Q111 299 111 296Z" clip-path="url(#a)"/>
+    <path d="M311.5 228Q312 225 314.9 225.8L398.1 249.2Q401 250 401 253L401 353Q401 356 398 356L293 356Q290 356 290.5 353Z" clip-path="url(#b)"/>
+  </g>
 </svg>

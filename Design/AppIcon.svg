@@ -1,18 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Hush app icon</title>
+  <!-- Colors and geometry from the Figma file "Hush - Logo Design", concept 4 "Quiet fold", frame "App icon". -->
   <!-- ACCENT: the one constant. Change the hex below, or render a one-off with Scripts/make-icons.sh and its accent option. -->
-  <style>.accent { fill: #4FD1B5; }</style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#151518"/>
-      <stop offset="1" stop-color="#0B0B0D"/>
-    </linearGradient>
-  </defs>
+  <style>.accent { fill: #99CBBF; }</style>
   <!-- Squircle: 824x824, centered, corner radius 185 -->
-  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#bg)"/>
-  <rect x="100.5" y="100.5" width="823" height="823" rx="184.5" ry="184.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-  <!-- Ring: outer diameter 380, stroke 36 -> centerline radius 172 -->
-  <circle cx="512" cy="512" r="172" fill="none" stroke="#F2F2F0" stroke-width="36"/>
-  <!-- Dot: diameter 140, flat and solid -->
-  <circle class="accent" cx="512" cy="512" r="70"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="#191C1B"/>
+  <!-- The settling fold: two planes, in the 512 pt coordinates of the logo -->
+  <g transform="translate(-24.458 -24.458) scale(2.09554)">
+    <path d="M111 159Q111 156 113.8 157L297.2 220Q300 221 299.5 224L278.5 353Q278 356 275.2 355L113.8 300Q111 299 111 296Z" fill="#FAFAF8"/>
+    <path class="accent" d="M311.5 228Q312 225 314.9 225.8L398.1 249.2Q401 250 401 253L401 353Q401 356 398 356L293 356Q290 356 290.5 353Z"/>
+  </g>
 </svg>
